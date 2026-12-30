@@ -242,12 +242,12 @@ pre.code .k{color:#d58a6a}pre.code .s{color:#c2b27c}pre.code .c{color:#6f665b;fo
 .panel .tag{font:500 13px var(--sans);color:var(--brass)}
 
 /* ---------- in the works ---------- */
-.next{height:780vh}
+.next{height:820vh}
 .next .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#060709}
 .next canvas{position:absolute;inset:0;width:100%;height:100%}
 .next .stick::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(11,9,8,.9),rgba(11,9,8,0) 48%),linear-gradient(to right,rgba(11,9,8,.55),rgba(11,9,8,0) 50%)}
 .nx-copy,.nx-intro,.nx-bar{z-index:2}
-#pfd,#qc{opacity:0}
+#stl,#elm,#pfd,#qc{opacity:0}
 .nx-intro{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;padding:0 var(--pad)}
 .nx-intro h2{font:900 clamp(80px,15vw,230px)/.9 var(--serif);letter-spacing:-.03em;text-shadow:0 10px 60px rgba(0,0,0,.5)}
 .nx-intro p{font:400 italic clamp(20px,2vw,28px) var(--serif);color:var(--bone);opacity:.8;margin-top:10px}
@@ -323,7 +323,7 @@ footer img{width:26px;height:26px;display:inline-block;vertical-align:middle;mar
   .nav ul li:nth-child(1),.nav ul li:nth-child(3),.nav ul li:nth-child(4){display:none}
   .build{height:300vh}
   .statement{height:190vh}
-  .next{height:600vh}
+  .next{height:640vh}
   .hero{height:190vh}
   body{font-size:16px}
   pre.code{font-size:11.6px;padding:14px}
@@ -382,6 +382,96 @@ body{font-optical-sizing:auto}
 ::selection{background:var(--red);color:#fff}
 .about p{color:#cfd1d4}
 .step p,.head .sub,.note{color:#b4b7bc!important}
+/* ---- Middle Sea live map ---- */
+.msx{height:330vh;position:relative}
+.msx-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#06080d}
+#msMap{position:absolute;inset:0;width:100%;height:100%}
+.msx-stick::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(6,8,13,.95),rgba(6,8,13,0) 55%),linear-gradient(to right,rgba(6,8,13,.8),rgba(6,8,13,0) 50%)}
+.msx-wrap{position:absolute;left:0;right:0;bottom:0;z-index:2}
+.msx-copy.head{padding:0 0 clamp(40px,9vh,96px)}
+.msx-copy h2{font-size:clamp(64px,11vw,170px)!important}
+.msx-hud{position:absolute;z-index:3;right:var(--pad);top:clamp(84px,13vh,120px);width:min(300px,42vw);text-align:right}
+.msx-n b{display:block;font:800 clamp(44px,5.4vw,80px)/1 var(--sans);letter-spacing:-.045em;color:var(--red);font-variant-numeric:tabular-nums}
+.msx-n span{font:500 14px var(--sans);color:var(--ash)}
+.msx-share{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:14px 0 10px;background:rgba(244,244,242,.08)}
+.msx-share i{flex:0 0 auto;flex-basis:0;transition:flex-grow .4s}
+.msx-share i:nth-child(1){background:#e04a36}.msx-share i:nth-child(2){background:#5d7a99}.msx-share i:nth-child(3){background:#4f8a7e}.msx-share i:nth-child(4){background:#7f8c52}.msx-share i:nth-child(5){background:#8a6a8f}
+.msx-day{font:500 13px var(--mono);color:var(--ash)}
+.msx-toasts{position:absolute;z-index:3;right:var(--pad);top:clamp(230px,36vh,330px);display:grid;justify-items:end;gap:8px}
+.msx-toasts p{font:600 14px var(--sans);background:rgba(16,18,22,.86);border:1px solid rgba(244,244,242,.12);padding:9px 14px;border-radius:999px;opacity:0;transform:translateX(20px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1);grid-area:1/1;backdrop-filter:blur(6px)}
+.msx-toasts p::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:9px;vertical-align:1px}
+.msx-toasts p.on{opacity:1;transform:none}
+@media (max-width:700px){ .msx{height:260vh} .msx-hud{top:74px;width:auto;left:var(--pad);right:var(--pad);display:flex;align-items:flex-end;gap:12px;text-align:left}
+  .msx-n{flex:1}.msx-n b{font-size:40px}.msx-n span{font-size:12.5px}.msx-share{position:absolute;left:0;right:0;top:100%;margin-top:10px}.msx-day{white-space:nowrap}
+  .msx-toasts{top:168px;left:var(--pad);justify-items:start}.msx-toasts p{font-size:12.5px}
+  .msx-copy .sub{font-size:15.5px!important} }
+/* ---- what we build: list as the active scene's headline ---- */
+.bi{grid-template-columns:1fr;padding:18px 0 20px 26px;opacity:1;border-bottom:0}
+.blist ol{border-top:0}
+.bn{display:none}
+.bi::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;background:rgba(244,244,242,.12)}
+.bp{left:0;right:auto;top:14px;bottom:14px;width:2px;height:auto}
+.bp b{width:100%!important;height:0}
+.bi h3{font-size:clamp(34px,4.2vw,66px)!important;line-height:.98;color:rgba(244,244,242,.24);font-variation-settings:"wght" 340,"wdth" 76;letter-spacing:-.02em!important;transition:color .5s,font-variation-settings .8s cubic-bezier(.2,.8,.2,1),letter-spacing .8s}
+.bi.on h3{color:var(--bone);font-variation-settings:"wght" 780,"wdth" 100;letter-spacing:-.045em!important}
+.bi p{transform:translateY(8px);transition:max-height .7s cubic-bezier(.2,.8,.2,1),opacity .5s .1s,margin .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.bi.on p{transform:none;color:#c4c7cc;font-size:17px}
+.bx{display:block;font:500 13.5px var(--sans);color:var(--ash);max-height:0;overflow:hidden;opacity:0;transition:max-height .7s,opacity .5s .25s,margin .5s}
+.bx::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px}
+.bi.on .bx{max-height:60px;opacity:1;margin-top:12px}
+.bstage{border:0;box-shadow:0 0 0 1px rgba(244,244,242,.08),0 60px 140px -40px rgba(224,74,54,.28),0 30px 80px rgba(0,0,0,.5)}
+.scap{left:16px!important;bottom:14px!important;background:rgba(8,9,11,.6);backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px;color:var(--bone)!important}
+@media (max-width:900px){ .bi{padding:10px 0 12px 18px} .bi h3{font-size:30px!important} .bi.on p{font-size:15px} .bi::before,.bp{top:10px;bottom:10px} }
+/* ---- Middle Sea film ---- */
+.film{height:540vh;position:relative}
+.film-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#06080d}
+.film-imgs,.film-imgs img{position:absolute;inset:0;width:100%;height:100%}
+.film-imgs img{object-fit:cover;opacity:0;transition:opacity .8s ease;will-change:transform}
+.film-imgs img.on{opacity:1}
+.film-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(6,8,13,.96) 0,rgba(6,8,13,.75) 22%,rgba(6,8,13,0) 55%),radial-gradient(ellipse at 50% 40%,rgba(6,8,13,0) 50%,rgba(6,8,13,.55))}
+.film .callout{position:absolute;z-index:3}
+.film-caps{position:absolute;left:0;right:0;bottom:clamp(36px,8vh,84px);z-index:3;display:grid}
+.fcap{grid-area:1/1;align-self:end;opacity:0;transform:translateY(26px);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.fcap.on{opacity:1;transform:none}
+.fcap h3{font:800 clamp(40px,6.4vw,96px)/.95 var(--sans);letter-spacing:-.05em;margin-bottom:14px;text-shadow:0 4px 40px rgba(0,0,0,.6)}
+.fcap p{font-size:clamp(16px,1.35vw,19px);line-height:1.55;color:#c9ccd1;max-width:32em}
+.film .segs{grid-area:2/1;margin-top:26px;max-width:420px}
+@media (max-width:700px){ .film{height:440vh} .fcap h3{font-size:40px} .fcap p{font-size:15px} }
+.hero-copy h1{font-size:clamp(34px,4.6vw,64px)!important;font-weight:800!important;letter-spacing:-.045em!important}
+.hero-copy p{font-size:clamp(14px,1.2vw,17px)}
+.spot{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--sx) var(--sy),rgba(6,8,13,0) calc(var(--sr) * .6),rgba(6,8,13,.55) calc(var(--sr) * 1.5))}
+.film .callout{width:0;height:0}
+.film .callout span{position:absolute;left:0;top:0;transform:translate(-50%,10px);opacity:0;display:inline-flex;align-items:center;gap:9px;white-space:nowrap;font:600 14px var(--sans);color:var(--bone);background:rgba(12,14,18,.82);backdrop-filter:blur(10px);border:1px solid rgba(244,244,242,.14);padding:9px 15px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.film .callout span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+.film .callout.up span{transform:translate(-50%,-100%) translateY(-10px)}
+.film .callout.in span{opacity:1;transform:translate(-50%,0)}
+.film .callout.up.in span{transform:translate(-50%,-100%)}
+@media (max-width:700px){ .film .callout span{font-size:12.5px;padding:7px 12px} }
+/* no dots before text labels */
+.kicker::before,.nx-copy .nx-state::before,.bx::before,.film .callout span::before,.msx-toasts p::before{display:none!important;content:none!important}
+.kicker,.nx-copy .nx-state{gap:0!important}
+.nx-copy .cta{margin-top:22px;display:flex;gap:10px}
+.nx-copy.live{pointer-events:auto}
+.gx canvas{position:absolute;inset:0;width:100%;height:100%;opacity:1!important}
+.gx .msx-stick::after{background:linear-gradient(to top,rgba(6,8,13,.92),rgba(6,8,13,0) 50%),linear-gradient(to right,rgba(6,8,13,.7),rgba(6,8,13,0) 45%)}
+.gx{height:300vh}
+@media (max-width:700px){ .gx{height:240vh} }
+/* ---- reels ---- */
+.reel{height:calc(var(--n) * 115vh);position:relative}
+.reel-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#06080d}
+.reel-vids,.reel-vids video{position:absolute;inset:0;width:100%;height:100%}
+.reel-vids video{object-fit:cover;background:#06080d}
+.reel-shade{position:absolute;inset:0;pointer-events:none;z-index:9;background:linear-gradient(to bottom,#06080d 0,rgba(6,8,13,0) 16%),linear-gradient(to top,rgba(6,8,13,.94) 0,rgba(6,8,13,.6) 24%,rgba(6,8,13,0) 52%),linear-gradient(to right,rgba(6,8,13,.55),rgba(6,8,13,0) 50%)}
+.reel-caps{position:absolute;left:0;right:0;bottom:clamp(36px,8vh,84px);z-index:10;display:grid}
+.rcap{grid-area:1/1;align-self:end;opacity:0;transform:translateY(30px);filter:blur(6px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1),filter .6s;pointer-events:none}
+.rcap.on{opacity:1;transform:none;filter:none}
+.rcap h3{font:800 clamp(40px,6.4vw,96px)/.95 var(--sans);letter-spacing:-.05em;margin-bottom:14px;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+.rcap p{font-size:clamp(16px,1.35vw,19px);line-height:1.55;color:#d2d5da;max-width:32em}
+.reel .segs{grid-area:2/1;margin-top:26px;max-width:420px}
+.msx-copy .facts{font:500 14px var(--sans);color:var(--ash);margin:-8px 0 22px}
+#bGame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#06080d}
+@media (max-width:700px){ .rcap h3{font-size:40px} .rcap p{font-size:15px} .reel{height:calc(var(--n) * 100vh)} }
+#middle-sea .reel-vids video{transform:scale(1.13)}
 </style>
 </head>
 <body>
@@ -397,8 +487,8 @@ body{font-optical-sizing:auto}
     <div class="glow"></div>
     <div class="seal press" id="seal"><span class="ring"></span><div class="tilt" id="tilt"><img src="img/seal.webp" alt="The Sufyworks wax seal" width="1000" height="1000"><span class="sheen" id="sheen"></span></div></div>
     <div class="hero-copy fade-in" id="heroCopy">
-      <h1>Games, websites and AI, written from scratch.</h1>
-      <p>An independent studio, est. 2026</p>
+      <h1>Games, websites and AI, made from nothing.</h1>
+      <p>Every line written by Sufyworks</p>
     </div>
     <span class="cue" aria-hidden="true"></span>
   </div>
@@ -416,13 +506,13 @@ body{font-optical-sizing:auto}
       <div class="blist">
         <h2 class="bh">What we build</h2>
         <ol>
-          <li class="bi on" data-i="0"><span class="bn">i</span><div><h3>Games</h3><p>Arcade, strategy and simulation for the browser and the phone, built from the physics and the rules up.</p></div><i class="bp"><b></b></i></li>
-          <li class="bi" data-i="1"><span class="bn">ii</span><div><h3>Websites</h3><p>Hand-built sites and web apps for studios, shops and organisations. They load at once, read clearly on any screen and stay easy to update.</p></div><i class="bp"><b></b></i></li>
-          <li class="bi" data-i="2"><span class="bn">iii</span><div><h3>AI, built in</h3><p>Assistants that understand what people ask and act on it, wired into the product itself instead of floating beside it.</p></div><i class="bp"><b></b></i></li>
+          <li class="bi on" data-i="0"><span class="bn">i</span><div><h3>Games</h3><p>Arcade, strategy and simulation for the browser and the phone, built from the physics and the rules up.</p><small class="bx">From the studio: Middle Sea, Corniche, Elmina, and Silent Guest on the way</small></div><i class="bp"><b></b></i></li>
+          <li class="bi" data-i="1"><span class="bn">ii</span><div><h3>Websites</h3><p>Hand-built sites and web apps for studios, shops and organisations. They load at once, read clearly on any screen and stay easy to update.</p><small class="bx">From the studio: this page, a website for a Quran centre</small></div><i class="bp"><b></b></i></li>
+          <li class="bi" data-i="2"><span class="bn">iii</span><div><h3>AI, built in</h3><p>Assistants that understand what people ask and act on it, wired into the product itself instead of floating beside it.</p><small class="bx">From the studio: Nexium, a voice assistant</small></div><i class="bp"><b></b></i></li>
         </ol>
       </div>
       <div class="bstage" id="bstage">
-        <div class="scene on" data-s="0"><canvas id="bGame" aria-label="A low-poly race, rendered live in code"></canvas><span class="scap">Real-time 3D, written from scratch</span></div>
+        <div class="scene on" data-s="0"><video id="bGame" muted playsinline preload="none" aria-label="Footage from Elmina, Corniche and Middle Sea"></video><span class="scap" id="bGameCap">Elmina</span></div>
         <div class="scene" data-s="1"><div class="browser" id="bWeb">
           <div class="bbar"><i></i><i></i><i></i><span class="url">yourstudio.com</span></div>
           <div class="bpage">
@@ -444,75 +534,112 @@ body{font-optical-sizing:auto}
 </section>
 
 <section id="middle-sea">
-  <div class="wrap">
-    <div class="head rv">
+  <div class="msx" id="msx"><div class="msx-stick">
+    <canvas id="msMap" aria-label="The Middle Sea map, with empires spreading across 838 provinces"></canvas>
+    <div class="msx-hud" aria-hidden="true">
+      <div class="msx-n"><b id="msHeld">0</b><span>of 838 provinces are yours</span></div>
+      <div class="msx-share" id="msShare"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="msx-day">Day <span id="msDay">0</span></div>
+    </div>
+    <div class="msx-toasts" id="msToasts" aria-hidden="true">
+      <p data-at=".2">Castile declares war on Anatolia</p>
+      <p data-at=".42">Persia is massing on your border</p>
+      <p data-at=".64">Your fleet lands in North Africa</p>
+      <p data-at=".82">Castile asks you for peace</p>
+    </div>
+    <div class="wrap msx-wrap">
+    <div class="head msx-copy">
       <div class="kicker">Out now, free</div>
       <h2 class="mask"><span>Middle Sea</span></h2>
       <p class="sub">A strategy game on a hand-inked chart of the Mediterranean and the Middle East. Start with one province. Take the sea.</p>
+      <p class="facts">838 provinces, 12 rival nations, 187 KB and nothing to install.</p>
       <div class="cta">
-        <a class="btn primary" href="https://midsea.pages.dev">Play in your browser
+        <a class="btn primary" href="https://middlesea.pages.dev">Play in your browser
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l7 5-7 5z" fill="currentColor"/></svg></a>
         <button class="btn" data-trailer>Watch the trailer</button>
       </div>
     </div>
 
-    <div class="show" id="show">
-      <div class="track">
-        <div class="steps">
-          <article class="step" data-i="0">
-            <div class="shot"><img loading="lazy" src="img/ms-start.webp" alt="Start screen"></div>
-            <div class="n">One</div><h3>Start anywhere.</h3>
-            <p>Name your nation, pick its colour and choose how many rivals you face. Then plant a flag in any of 838 provinces, from Lisbon to Muscat.</p>
-          </article>
-          <article class="step" data-i="1">
-            <div class="shot"><img loading="lazy" src="img/ms-wars.webp" alt="Wars between rival empires"></div>
-            <div class="n">Two</div><h3>Every war, announced.</h3>
-            <p>Rivals fight each other and you see it all. When one turns on you, it gathers on your border first and you get twenty seconds to answer.</p>
-          </article>
-          <article class="step" data-i="2">
-            <div class="shot"><img loading="lazy" src="img/ms-build.webp" alt="Building in a province"></div>
-            <div class="n">Three</div><h3>Build what you need.</h3>
-            <p>Markets for gold, barracks for soldiers, forts for the border, farms for growth. One tap each, or a whole country at once.</p>
-          </article>
-          <article class="step" data-i="3">
-            <div class="shot"><img loading="lazy" src="img/ms-fleets.webp" alt="Fleets crossing the sea"></div>
-            <div class="n">Four</div><h3>Cross the sea.</h3>
-            <p>Build a port and the water becomes a road. Fleets sail through Gibraltar, the Dardanelles and Suez to land on any shore.</p>
-          </article>
-          <article class="step" data-i="4">
-            <div class="shot"><img loading="lazy" src="img/ms-empire.webp" alt="Empires late in the game"></div>
-            <div class="n">Five</div><h3>Take the map.</h3>
-            <p>Hold six provinces in ten, or be the last flag standing. Grow too fast and your neighbours band together against you.</p>
-          </article>
-        </div>
-        <div class="screen-col">
-          <div class="screen">
-            <div class="frame"><div class="glass" id="glass">
-              <img class="on" src="img/ms-start.webp" alt="" data-f="73,46,1.7" data-l="Your name, colour and rivals">
-              <img loading="lazy" src="img/ms-wars.webp" alt="" data-f="10,14,2" data-l="Every war on the map, live">
-              <img loading="lazy" src="img/ms-build.webp" alt="" data-f="90,14,2.1" data-l="One tap per building">
-              <img loading="lazy" src="img/ms-fleets.webp" alt="" data-f="45,46,1.8" data-l="A fleet sailing for Iberia">
-              <img loading="lazy" src="img/ms-empire.webp" alt="" data-f="56,58,1.35" data-l="Hold six provinces in ten">
-              <div class="callout" id="callout"><i></i><span></span></div>
-            </div></div>
-            <div class="segs" id="dots"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
-          </div>
-        </div>
-      </div>
     </div>
-
-    <div class="stats rv" id="stats">
-      <div class="stat"><b data-count="838">0</b><span>real provinces</span></div>
-      <div class="stat"><b data-count="12">0</b><span>rival nations at once</span></div>
-      <div class="stat"><b data-count="0">0</b><span>libraries or engines</span></div>
-      <div class="stat"><b data-count="187" data-suffix=" KB">0</b><span>for the whole game</span></div>
+  </div></div>
+  <div class="reel" style="--n:5"><div class="reel-stick">
+    <div class="reel-vids">
+      <video muted loop playsinline preload="none" data-src="media/ms-pan.mp4" class="on"></video>
+      <video muted loop playsinline preload="none" data-src="media/ms-war.mp4"></video>
+      <video muted loop playsinline preload="none" data-src="media/ms-build.mp4"></video>
+      <video muted loop playsinline preload="none" data-src="media/ms-fleet.mp4"></video>
+      <video muted loop playsinline preload="none" data-src="media/ms-empire.mp4"></video>
     </div>
-
-    <div class="trailer rv" data-trailer role="button" tabindex="0" aria-label="Play the Middle Sea trailer">
-      <img loading="lazy" src="img/ms-poster.webp" alt="">
-      <div class="play"><span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>Watch the trailer</span></div>
+    <div class="reel-shade"></div>
+    <div class="wrap reel-caps">
+      <div class="rcap on"><h3>Start anywhere.</h3><p>838 provinces from Lisbon to Muscat. Plant your flag in any of them while rival nations race to fill the map.</p></div>
+      <div class="rcap"><h3>Every war, announced.</h3><p>Rivals mass on your border before they strike, and you get twenty seconds to answer.</p></div>
+      <div class="rcap"><h3>One tap to build.</h3><p>Markets for gold, barracks for soldiers, forts for the border. Tap a province and build.</p></div>
+      <div class="rcap"><h3>The sea is a road.</h3><p>Build a port and your fleets can land on any shore on the map.</p></div>
+      <div class="rcap"><h3>Take the map.</h3><p>Hold six provinces in ten, or be the last flag standing.</p></div>
+      <div class="segs"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
     </div>
+  </div></div>
+  <div class="wrap">
   </div>
+</section>
+
+<section id="elmina" class="game">
+  <div class="msx gx" data-scene="elmina"><div class="msx-stick">
+    <canvas id="elm" aria-label="An isometric harbour town growing into a city, block by block"></canvas>
+    <div class="wrap msx-wrap">
+    <div class="head msx-copy">
+      <div class="kicker">Out now, free</div>
+      <h2 class="mask"><span>Elmina</span></h2>
+      <p class="sub">An earthquake emptied a port city on a steep hillside. Bring it back, one terrace at a time.</p>
+      <div class="cta" data-play="elmina"></div>
+    </div>
+    </div>
+  </div></div>
+  <div class="reel" style="--n:4"><div class="reel-stick">
+    <div class="reel-vids">
+      <video muted loop playsinline preload="none" data-src="media/el-ruins.mp4" class="on"></video>
+      <video muted loop playsinline preload="none" data-src="media/el-restore.mp4"></video>
+      <video muted loop playsinline preload="none" data-src="media/el-city.mp4"></video>
+      <video muted loop playsinline preload="none" data-src="media/el-night.mp4"></video>
+    </div>
+    <div class="reel-shade"></div>
+    <div class="wrap reel-caps">
+      <div class="rcap on"><h3>Start in the ruins.</h3><p>An earthquake has emptied the town. Twelve people are left, and the hillside is full of broken houses.</p></div>
+      <div class="rcap"><h3>Rebuild it house by house.</h3><p>Restore the ruins, cut terraces and lay stairs where the roads cannot climb.</p></div>
+      <div class="rcap"><h3>Bring people home.</h3><p>Reopen five districts and keep homes, jobs, money and happiness in balance.</p></div>
+      <div class="rcap"><h3>Keep the lights on.</h3><p>Power and water have to reach every terrace. At night you see which streets you missed.</p></div>
+      <div class="segs"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    </div>
+  </div></div>
+</section>
+
+<section id="corniche" class="game">
+  <div class="msx gx" data-scene="corniche"><div class="msx-stick">
+    <canvas id="road" aria-label="A coast road at night seen from above, driven as you scroll"></canvas>
+    <div class="wrap msx-wrap">
+    <div class="head msx-copy">
+      <div class="kicker">Out now, free</div>
+      <h2 class="mask"><span>Corniche</span></h2>
+      <p class="sub">The sea on one side. The city on the other. A driving game on a seafront city, playable in your browser.</p>
+      <div class="cta" data-play="corniche"></div>
+    </div>
+    </div>
+  </div></div>
+  <div class="reel" style="--n:3"><div class="reel-stick">
+    <div class="reel-vids">
+      <video muted loop playsinline preload="none" data-src="media/co-day.mp4" class="on"></video>
+      <video muted loop playsinline preload="none" data-src="media/co-sunset.mp4"></video>
+      <video muted loop playsinline preload="none" data-src="media/co-night.mp4"></video>
+    </div>
+    <div class="reel-shade"></div>
+    <div class="wrap reel-caps">
+      <div class="rcap on"><h3>A city on the sea.</h3><p>Palm-lined boulevards, towers and the sea, playable in your browser.</p></div>
+      <div class="rcap"><h3>Drive the seafront.</h3><p>Palms on one side, the sea on the other, and a car that leans into every corner.</p></div>
+      <div class="rcap"><h3>Stay out after dark.</h3><p>A full day runs while you drive. Headlights and streetlights come on as the sun goes down.</p></div>
+      <div class="segs"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    </div>
+  </div></div>
 </section>
 
 <section class="craft" id="craft">
@@ -576,11 +703,11 @@ for (const l of labels){
 
 <section id="next" class="next" aria-label="Next projects">
   <div class="stick">
-    <canvas id="road" aria-label="A coast road at night seen from above, driven as you scroll"></canvas>
+    <canvas id="stl" aria-label="A floor plan of a gala, with guards on patrol and one guest heading for the study"></canvas>
     <canvas id="pfd" aria-label="A cockpit flight display as the aircraft climbs"></canvas>
     <canvas id="qc" aria-label="An eight-point star pattern drawing itself, then a page of Quran class times"></canvas>
     <div class="nx-intro" id="nxIntro"><h2>Next.</h2><p>Three projects on the bench.</p></div>
-    <div class="nx-copy" id="nxA"><span class="nx-state">In development</span><h3>Proving Ground</h3><p>A driving game in an invented Mediterranean city, with streets borrowed from Beirut, Barcelona, Monaco and Marseille. Built on three.js, aiming for real light and real weight.</p></div>
+    <div class="nx-copy" id="nxD"><span class="nx-state">Coming soon</span><h3>Silent Guest</h3><p>A stealth game set at a private gala on the coast. Every guest, guard and waiter follows a routine. Learn it, borrow a uniform and walk in unseen.</p></div>
     <div class="nx-copy" id="nxB"><span class="nx-state">Coming soon</span><h3>Flight</h3><p>A flight simulator that starts with the physics. Lift, drag and thrust come first, and the aircraft flies the way the numbers say it should.</p></div>
     <div class="nx-copy" id="nxC"><span class="nx-state">Coming soon</span><h3>Quran centre website</h3><p>A free website for a Quran memorisation centre in our town: class times, registration and directions, in Arabic first, handed over so they can run it themselves.</p></div>
     <div class="nx-bar"><i id="nxBar"></i></div>
@@ -611,7 +738,7 @@ for (const l of labels){
       </div>
       <div class="rv">
         <h2 class="mask"><span>Made by Sufi.</span></h2>
-        <p>Sufyworks is an independent studio in Bahrain, founded by Sufi in 2026. We build games, websites and AI-powered apps in JavaScript, Python and C++, and we care most about the parts nobody sees: the rules, the timing, the maths underneath.</p>
+        <p>Sufyworks is an independent studio, founded by Sufi in 2026. We build games, websites and AI-powered apps in JavaScript, Python and C++, and we care most about the parts nobody sees: the rules, the timing, the maths underneath.</p>
         <p>Have a site or an app in mind? New projects land here first.</p>
         <div class="contact" id="contactLinks"></div>
       </div>
@@ -634,7 +761,7 @@ for (const l of labels){
 <script>
 /* ===== Fill these in. Anything left empty is hidden on the page. ===== */
 const LINKS = {
-  email:    "",   // e.g. "hello@sufyworks.com"
+  email:    "sufywork3@gmail.com",
   github:   "",   // e.g. "https://github.com/sufyworks"
   itch:     "",   // e.g. "https://sufyworks.itch.io"
   x:        "",   // e.g. "https://x.com/sufyworks"
@@ -642,6 +769,8 @@ const LINKS = {
   justplay: "",   // link to JustPlay
   catalog:  "",   // link to the video catalog site
   shorts:   "",   // Chrome Web Store link for Shorts Hider
+  corniche: "https://cornich.pages.dev",
+  elmina:   "https://elmina.pages.dev",
   quran:    ""    // the Quran centre's website, once it is live
 };
 /* ===================================================================== */
@@ -653,11 +782,12 @@ const prog=el=>{ const r=el.getBoundingClientRect(), span=r.height-innerHeight; 
 
 /* contact + earlier links */
 (()=>{ const c=$('#contactLinks'), items=[];
+  document.querySelectorAll('[data-play]').forEach(el=>{ const u=LINKS[el.dataset.play]; if(u) el.innerHTML=`<a class="btn primary" href="${u}">Play in your browser</a>`; else el.remove(); });
   if(LINKS.email) items.push(`<a class="btn primary" href="mailto:${LINKS.email}">${LINKS.email}</a>`);
   if(LINKS.github) items.push(`<a class="btn" href="${LINKS.github}" rel="me">GitHub</a>`);
   if(LINKS.itch) items.push(`<a class="btn" href="${LINKS.itch}" rel="me">itch.io</a>`);
   if(LINKS.x) items.push(`<a class="btn" href="${LINKS.x}" rel="me">X</a>`);
-  c.innerHTML = items.length ? items.join('') : `<a class="btn" href="https://midsea.pages.dev">Play Middle Sea</a>`;
+  c.innerHTML = items.length ? items.join('') : `<a class="btn" href="https://middlesea.pages.dev">Play Middle Sea</a>`;
   $$('[data-link]').forEach(a=>{ const u=LINKS[a.dataset.link]; if(u){ a.href=u; a.target='_blank'; a.rel='noopener'; } else { a.removeAttribute('href'); } });
 })();
 
@@ -687,7 +817,7 @@ function sizeCraft(){ const rail=$('#rail'), craft=$('#craft');
   const extra=rail.scrollWidth-innerWidth; craft.style.setProperty('--h', (innerHeight + Math.max(0,extra)*1.15 + innerHeight*.35)+'px'); }
 
 /* scroll scenes */
-const seal=$('#seal'), heroCopy=$('#heroCopy'), nav=$('#nav'), steps=$$('.step'), shots=$$('#glass img'), segs=$$('#dots i b'), panels=$$('.panel'), callout=$('#callout');
+const seal=$('#seal'), heroCopy=$('#heroCopy'), nav=$('#nav'), panels=$$('.panel'), reels=$$('.reel');
 let ticking=false, lastStep=0;
 function frame(){
   ticking=false;
@@ -696,22 +826,22 @@ function frame(){
     heroCopy.style.opacity=1-clamp(hp/.35); heroCopy.style.transform=`translateY(${hp*-40}px)`; }
   nav.classList.toggle('solid', scrollY>innerHeight*.9);
   if(!reduce){ const sp=prog($('#statement')), n=Math.round(clamp((sp-.05)/.8)*W.length); W.forEach((w,i)=>w.classList.toggle('on',i<n)); }
-  // showcase: the step nearest the middle of the screen wins
-  { const mid=innerWidth>900?innerHeight/2:innerHeight*.66; let best=0,bd=1e9,lp=0;
-    const hc=st=>{ const r=st.querySelector('h3').getBoundingClientRect(); return r.top+r.height/2; };
-    steps.forEach((st,i)=>{ const d=Math.abs(hc(st)-mid); if(d<bd){bd=d;best=i;} });
-    lp=clamp(((mid+innerHeight*.3)-hc(steps[best]))/(innerHeight*.6));
-    if(best!==lastStep || !steps[best].classList.contains('on')){ lastStep=best; steps.forEach((st,i)=>st.classList.toggle('on',i===best)); shots.forEach((im,i)=>im.classList.toggle('on',i===best)); }
-    segs.forEach((b,i)=>b.style.width=(i<best?100:i===best?lp*100:0)+'%');
-    const im=shots[best], [fx,fy,z]=im.dataset.f.split(',').map(Number), k=reduce?0:sm3(clamp((lp-.05)/.5));
-    shots.forEach((o,i)=>{ if(i!==best){ o.style.transform=''; } });
-    im.style.transformOrigin=`${fx}% ${fy}%`; im.style.transform=`scale(${1+(z-1)*k})`;
-    callout.style.left=fx+'%'; callout.style.top=fy+'%'; callout.classList.toggle('right',fx>60); callout.classList.toggle('up',fy>65);
-    callout.querySelector('span').textContent=im.dataset.l; callout.classList.toggle('in',k>.6); }
+  // reels: one clip per stretch of scroll, each wiping in over the last
+  for(const reel of reels){ const r0=reel.getBoundingClientRect(); const near=r0.bottom>-innerHeight&&r0.top<innerHeight*2;
+    const vids=reel._v||(reel._v=[...reel.querySelectorAll('video')]), caps=reel._c||(reel._c=[...reel.querySelectorAll('.rcap')]), segs=reel._g||(reel._g=[...reel.querySelectorAll('.segs i b')]);
+    if(near && !reel._l){ reel._l=1; vids.forEach(v=>{ v.src=v.dataset.src; v.load(); }); }
+    const vis=r0.bottom>0&&r0.top<innerHeight;
+    if(!vis){ if(reel._p){ vids.forEach(v=>v.pause()); reel._p=0; } continue; }
+    const n=vids.length, fp=prog(reel), x=fp*n, cur=Math.min(n-1,Math.floor(x)), lp=clamp(x-cur);
+    vids.forEach((v,i)=>{ const w=i<cur?1:i===cur?1:i===cur+1?sm3(clamp((lp-.82)/.18)):0;
+      v.style.clipPath=i===0?'none':`inset(${(1-w)*100}% 0 0 0)`; v.style.zIndex=i; v.classList.toggle('on',w>0);
+      const want=(i===cur||(i===cur+1&&w>0)); if(want&&v.paused) v.play().catch(()=>{}); if(!want&&!v.paused) v.pause(); });
+    reel._p=1;
+    if(cur!==reel._b){ reel._b=cur; caps.forEach((c,i)=>c.classList.toggle('on',i===cur)); }
+    segs.forEach((b,i)=>b.style.width=(i<cur?100:i===cur?lp*100:0)+'%'); }
   if(!reduce){ const cp=prog($('#craft')), rail=$('#rail'), extra=rail.scrollWidth-innerWidth; rail.style.transform=`translateX(${-clamp((cp-.08)/.84)*Math.max(0,extra)}px)`;
     const cx=innerWidth/2; panels.forEach(pn=>{ const r=pn.getBoundingClientRect(), d=Math.abs(r.left+r.width/2-cx)/innerWidth, live=d<.28 && r.top<innerHeight && r.bottom>0; pn.classList.toggle('live',live); pn.style.opacity=(.35+.65*clamp(1-(d-.18)/.4)).toFixed(3); pn.style.transform=`scale(${(.94+.06*clamp(1-(d-.1)/.4)).toFixed(4)})`; }); }
   // the Middle Sea screen straightens as it arrives
-  if(!reduce){ const r=$('#show').getBoundingClientRect(), k=clamp((innerHeight-r.top)/(innerHeight*.9)); $('.frame').style.transform=`perspective(1400px) rotateX(${(1-k)*22}deg) scale(${.88+.12*k})`; }
 }
 addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(frame); } },{passive:true});
 addEventListener('resize',()=>{ sizeCraft(); frame(); });
@@ -735,7 +865,7 @@ function whileVisible(el,draw){ let on=false,raf=0; const loop=t=>{ draw(t); if(
 /* WHAT WE BUILD */
 (()=>{ const sec=$('#build'), items=$$('.bi'), scenes=$$('.scene'), bars=$$('.bp b');
   // --- game: a low-poly race, rendered in plain code
-  const gcv=$('#bGame'), gx=gcv.getContext('2d'); let GW=2,GH=2;
+  const gcv=document.createElement('canvas'), gx=gcv.getContext('2d'); let GW=2,GH=2;
   const TAU=Math.PI*2, N=260, WID=9;
   const track=s=>{ const a=s*TAU; return [125*Math.cos(a)+28*Math.cos(2*a+.6), 78*Math.sin(a)+20*Math.sin(3*a)]; };
   const pts=[...Array(N)].map((_,i)=>track(i/N));
@@ -839,23 +969,23 @@ function whileVisible(el,draw){ let on=false,raf=0; const loop=t=>{ draw(t); if(
   let on=false, raf=0, t0=performance.now();
   function loop(t){ const p=prog(sec), k=Math.min(2.999,p*3*1.02), idx=Math.floor(k), q=clamp(k-idx);
     items.forEach((it,i)=>it.classList.toggle('on',i===idx)); scenes.forEach((sc,i)=>sc.classList.toggle('on',i===idx));
-    bars.forEach((b,i)=>b.style.width=(i<idx?100:i===idx?q*100:0)+'%');
-    if(idx===0) drawRace(reduce?.4:q,(t-t0)/1000); if(idx===1) drawWeb(reduce?1:q); if(idx===2) drawAI(reduce?1:q);
+    bars.forEach((b,i)=>b.style.height=(i<idx?100:i===idx?q*100:0)+'%');
+    if(idx===0) playReel(); if(idx===1) drawWeb(reduce?1:q); if(idx===2) drawAI(reduce?1:q);
     if(on) raf=requestAnimationFrame(loop); }
   new IntersectionObserver(([e])=>{ on=e.isIntersecting; if(on) raf=requestAnimationFrame(loop); else cancelAnimationFrame(raf); },{rootMargin:'200px'}).observe(sec);
   loop(performance.now());
 })();
 
 /* NEXT: drive into the night, then climb */
-(()=>{ const sec=$('#next'), road=$('#road'), pfd=$('#pfd'), qc=$('#qc'), A=$('#nxA'), B=$('#nxB'), C=$('#nxC'), intro=$('#nxIntro'), bar=$('#nxBar');
-  const rc=road.getContext('2d'), pc=pfd.getContext('2d'), qx=qc.getContext('2d'); let w=0,h=0,dpr=1;
+(()=>{ const sec=$('#next'), road=$('#road'), stl=$('#stl'), elm=$('#elm'), pfd=$('#pfd'), qc=$('#qc'), D=$('#nxD'), B=$('#nxB'), C=$('#nxC'), intro=$('#nxIntro'), bar=$('#nxBar');
+  const rc=road.getContext('2d'), sc2=stl.getContext('2d'), ec=elm.getContext('2d'), pc=pfd.getContext('2d'), qx=qc.getContext('2d'); let w=0,h=0,dpr=1;
   const size=()=>{ dpr=Math.min(1.6,devicePixelRatio||1); w=sec.querySelector('.stick').clientWidth; h=sec.querySelector('.stick').clientHeight;
-    for(const c of [road,pfd,qc]){ c.width=w*dpr; c.height=h*dpr; c.getContext('2d').setTransform(dpr,0,0,dpr,0,0); } };
+    for(const c of [road,stl,elm,pfd,qc]){ c.width=w*dpr; c.height=h*dpr; c.getContext('2d').setTransform(dpr,0,0,dpr,0,0); } };
   size(); addEventListener('resize',size);
   const sm=(a,b,x)=>{ x=clamp((x-a)/(b-a)); return x*x*(3-2*x); }, mix=(a,b,k)=>a+(b-a)*k;
   const col=(c1,c2,k)=>`rgb(${[0,1,2].map(i=>Math.round(mix(c1[i],c2[i],k))).join(',')})`;
   const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(11);
-  /* Proving Ground: a corniche at night seen from above, driven by the scroll */
+  /* Corniche: the seafront at night seen from above, driven by the scroll */
   const TK=(()=>{
     const segs=[[160,0],[110,1/70],[70,0],[150,-1/70],[50,0],[95,1/48],[120,0],[100,-1/55],[60,0],[130,1/90],[90,0],[130,-1/62],[80,0],[80,1/75],[240,0]];
     const k0=[]; for(const [L,k] of segs) for(let i=0;i<L;i++) k0.push(k);
@@ -971,6 +1101,136 @@ function whileVisible(el,draw){ let on=false,raf=0; const loop=t=>{ draw(t); if(
     c.globalAlpha=1; c.textAlign='left';
   }
 
+  /* Silent Guest: a gala floor plan, guards on routines, one guest who is not what he seems */
+  const SG=(()=>{
+    const rooms=[['Ballroom',2,2,55,38],['Kitchen',2,38,30,62],['Corridor',30,38,98,46],['Terrace',30,46,98,62],['Lounge',55,24,98,38],['Stairs',55,2,70,24],['Study',70,2,98,24]];
+    const walls=[[2,2,98,2],[2,2,2,62],[98,2,98,62],[2,62,30,62],[2,38,18,38],[22,38,30,38],[30,38,40,38],[44,38,55,38],[55,38,76,38],[80,38,98,38],
+      [30,38,30,40],[30,44,30,62],[55,2,55,28],[55,32,55,38],[30,46,60,46],[66,46,98,46],[55,24,62,24],[66,24,84,24],[88,24,98,24],[70,2,70,24]];
+    const W=[[63,59],[63,50],[63,42],[36,42],[31,42],[24,44],[8,53],[14,50],[20,40],[20,34],[30,26],[44,22],[50,30],[58,30],[72,31],[86,30],[86,22],[84,17]];
+    const cum=[0]; for(let i=1;i<W.length;i++) cum.push(cum[i-1]+Math.hypot(W[i][0]-W[i-1][0],W[i][1]-W[i-1][1]));
+    const rr=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(23), tables=[[14,12],[30,10],[44,14],[16,27],[36,28]];
+    const guests=[...Array(26)].map((_,k)=>{ const tb=tables[k%5], a=rr()*6.3, r=3+rr()*2; return [tb[0]+Math.cos(a)*r, tb[1]+Math.sin(a)*r, rr()*9, k%5]; });
+    return {rooms,walls,W,cum,L:cum[cum.length-1],tables,guests};
+  })();
+  const pp=x=>{ x=((x%2)+2)%2; return x<1?x:2-x; };
+  function sgAt(d){ const {W,cum}=SG; let i=1; while(i<W.length-1&&cum[i]<d) i++; const k=clamp((d-cum[i-1])/(cum[i]-cum[i-1]||1)); return [W[i-1][0]+(W[i][0]-W[i-1][0])*k, W[i-1][1]+(W[i][1]-W[i-1][1])*k, i]; }
+  function drawStealth(q,t){
+    const c=sc2, narrow=w<700;
+    c.setTransform(dpr,0,0,dpr,0,0); c.fillStyle='#07080b'; c.fillRect(0,0,w,h);
+    const ax0=narrow?12:w*.4, ax1=narrow?w-12:w*.97, ay0=narrow?74:h*.1, ay1=narrow?h*.56:h*.9;
+    const fs=Math.min((ax1-ax0)/100,(ay1-ay0)/64), d=SG.L*sm(.08,.9,q), [px,py,wi]=sgAt(d);
+    const kz=sm(.05,.35,q), zoom=mix(1,narrow?1.7:1.25,kz), s=fs*zoom;
+    const cx=mix(50,px,kz*.8), cy=mix(32,py,kz*.8), ox=(ax0+ax1)/2, oy=(ay0+ay1)/2;
+    c.save();
+    c.translate(ox,oy); c.scale(s,s); c.translate(-cx,-cy);
+    const u=1/s;
+    // floors
+    for(const [n,x0,y0,x1,y1] of SG.rooms){ c.fillStyle=n==='Ballroom'?'#11141a':n==='Terrace'?'#0b0d10':'#0e1015'; c.fillRect(x0,y0,x1-x0,y1-y0); }
+    c.strokeStyle='rgba(244,244,242,.035)'; c.lineWidth=u; c.beginPath(); for(let x=4;x<55;x+=3){ c.moveTo(x,2); c.lineTo(x,38); } for(let y=4;y<38;y+=3){ c.moveTo(2,y); c.lineTo(55,y); } c.stroke();
+    // furniture
+    c.fillStyle='#1c2028'; c.strokeStyle='rgba(244,244,242,.16)'; c.lineWidth=Math.max(.15,u);
+    for(const [x,y] of SG.tables){ c.beginPath(); c.arc(x,y,2.2,0,7); c.fill(); c.stroke(); }
+    for(const r of [[4,40,20,2.5],[4,58.5,16,2],[3,49,2,7],[84,7,10,4],[58,26,10,3],[76,33,12,3],[92,27,4,9]]){ c.fillRect(...r); c.strokeRect(...r); }
+    c.beginPath(); for(let y=5;y<22;y+=1.6){ c.moveTo(57,y); c.lineTo(68,y); } c.stroke();
+    for(const [x,y] of [[40,55],[52,57],[76,55],[90,57]]){ c.beginPath(); c.arc(x,y,1.6,0,7); c.fill(); c.stroke(); }
+    // walls
+    c.strokeStyle='rgba(244,244,242,.62)'; c.lineWidth=.45; c.lineCap='square'; c.beginPath(); for(const [a,b,e,f] of SG.walls){ c.moveTo(a,b); c.lineTo(e,f); } c.stroke();
+    c.setLineDash([.8,1.2]); c.beginPath(); c.moveTo(30,62); c.lineTo(98,62); c.stroke(); c.setLineDash([]);
+    c.fillStyle='rgba(244,244,242,.34)'; c.font='500 1.7px "Bricolage Grotesque", sans-serif'; c.textAlign='left';
+    for(const [n,x0,y0] of SG.rooms) c.fillText(n,x0+1.6,y0+3.2);
+    // guards and their sight
+    const guards=[
+      [34+60*pp(q*3+.2),42,null],[32+Math.cos(q*9)*9,19+Math.sin(q*9)*9,q*9+Math.PI/2],[58+38*pp(q*2.4+.5),31,null],
+      [36+58*pp(q*2+.7),54,null],[66,12,Math.PI*.5+Math.sin(t*.8)*1.1]];
+    guards.forEach((g,k)=>{ if(g[2]==null){ const dir=[q*3+.2,0,q*2.4+.5,q*2+.7][k]; g[2]=(((dir%2)+2)%2)<1?0:Math.PI; } });
+    for(const [gx,gy,ga] of guards){ const rm=SG.rooms.find(r=>gx>=r[1]&&gx<=r[3]&&gy>=r[2]&&gy<=r[4]);
+      c.save(); if(rm){ c.beginPath(); c.rect(rm[1],rm[2],rm[3]-rm[1],rm[4]-rm[2]); c.clip(); }
+      const g=c.createRadialGradient(gx,gy,0,gx,gy,14); g.addColorStop(0,'rgba(224,74,54,.26)'); g.addColorStop(1,'rgba(224,74,54,0)');
+      c.fillStyle=g; c.beginPath(); c.moveTo(gx,gy); c.arc(gx,gy,14,ga-.6,ga+.6); c.closePath(); c.fill(); c.restore();
+      c.fillStyle='#e04a36'; c.beginPath(); c.arc(gx,gy,.85,0,7); c.fill(); }
+    // guests mill around their tables
+    c.fillStyle='#7d828b'; for(const [x,y,ph] of SG.guests){ c.beginPath(); c.arc(x+Math.sin(t*.5+ph)*.6,y+Math.cos(t*.4+ph)*.5,.7,0,7); c.fill(); }
+    // target, always marked
+    const tx=89,ty=15, pul=(t*.8)%1; c.strokeStyle=`rgba(224,74,54,${1-pul})`; c.lineWidth=Math.max(.18,1.2*u); c.beginPath(); c.arc(tx,ty,1.2+pul*3.4,0,7); c.stroke();
+    c.fillStyle='#f4f4f2'; c.beginPath(); c.arc(tx,ty,.8,0,7); c.fill(); c.strokeStyle='#e04a36'; c.beginPath(); c.arc(tx,ty,1.6,0,7); c.stroke();
+    c.fillStyle='rgba(244,244,242,.75)'; c.fillText('Target',tx+2.4,ty+.6);
+    // route: walked, then the plan ahead
+    c.lineCap='round'; c.setLineDash([.5,1.1]); c.lineWidth=.32;
+    c.strokeStyle='rgba(244,244,242,.18)'; c.beginPath(); c.moveTo(...SG.W[0]); for(let i=1;i<wi;i++) c.lineTo(...SG.W[i]); c.lineTo(px,py); c.stroke();
+    c.strokeStyle='rgba(244,244,242,.55)'; c.beginPath(); c.moveTo(px,py); for(let i=wi;i<Math.min(SG.W.length,wi+3);i++) c.lineTo(...SG.W[i]); c.stroke(); c.setLineDash([]);
+    const disg=wi>6;
+    c.fillStyle='#f4f4f2'; c.beginPath(); c.arc(px,py,1,0,7); c.fill();
+    c.strokeStyle=disg?'rgba(244,244,242,.9)':'rgba(244,244,242,.45)'; c.lineWidth=.25; c.beginPath(); c.arc(px,py,disg?1.9:1.6,0,7); c.stroke();
+    c.restore();
+    // status chip
+    const st=wi<=3?'Unseen':wi<=6?'Through the kitchen':wi<=9?'Disguise: waiter':wi<=13?'Blending in':wi<=16?'Unseen':'Target in reach';
+    const a=sm(.06,.14,q)*(1-sm(.95,1,q)); if(a<=0) return;
+    c.globalAlpha=a; c.font=`600 ${narrow?12:13}px "Bricolage Grotesque", sans-serif`; const tw=c.measureText(st).width;
+    const bx=narrow?w-tw-46:ax1-tw-40, by=narrow?ay1+14:ay0;
+    c.fillStyle='rgba(16,18,22,.86)'; c.strokeStyle='rgba(244,244,242,.14)'; c.lineWidth=1; c.beginPath(); c.roundRect(bx,by,tw+34,28,14); c.fill(); c.stroke();
+    c.fillStyle=st==='Target in reach'?'#e04a36':'#6fbf8a'; c.beginPath(); c.arc(bx+15,by+14,3.5,0,7); c.fill();
+    c.fillStyle='#f4f4f2'; c.textAlign='left'; c.fillText(st,bx+25,by+18.5); c.globalAlpha=1;
+  }
+
+  /* Elmina: a hillside port after the earthquake, rebuilt terrace by terrace as you scroll */
+  const EL=(()=>{ const N=24, rr=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(41), T=[];
+    const coast=y=>17+1.6*Math.sin(y*.42)+Math.sin(y*1.1)*.5;
+    const water=(x,y)=>x>coast(y);
+    const elev=(x,y)=>water(x,y)?0:Math.max(1,Math.floor((coast(y)-x)/2.2))*7;     // terraces climb away from the sea
+    for(let y=0;y<N;y++) for(let x=0;x<N;x++){ const e=elev(x,y), r=rr();
+      if(water(x,y)){ T.push({x,y,k:'w',e:0}); continue; }
+      const harbour=coast(y)-x<1.2;
+      if(harbour||y%5===2||(x%6===1&&y%2===0)){ T.push({x,y,k:'r',e,stair:x%6===1&&!harbour}); continue; }
+      if(r<.1){ T.push({x,y,k:'p',e,t:rr()*.8+.1}); continue; }
+      const dist=Math.hypot(coast(y)-x,(y-12)*.8)/16;
+      T.push({x,y,k:'b',e,t:clamp(dist*.75+rr()*.18),h:7+rr()*9+(rr()<.05?14:0),dome:rr()<.05,lit:[...Array(6)].map(()=>rr()),tone:rr()}); }
+    T.sort((a,b)=>(a.x+a.y)-(b.x+b.y)||a.e-b.e);
+    return {N,T,water,elev,total:T.filter(t=>t.k==='b').length};
+  })();
+  function drawElmina(q,t){
+    const c=ec, narrow=w<700;
+    c.setTransform(dpr,0,0,dpr,0,0); c.fillStyle='#07080b'; c.fillRect(0,0,w,h);
+    const night=sm(.55,.88,q), zoom=mix(narrow?1.35:1.6,1.05,sm(.05,.95,q));
+    const TH=Math.min(w,h)*(narrow?.022:.018)*zoom, TW=TH*2;
+    const ox=narrow?w*.5:w*.64, oy=(narrow?h*.42:h*.5)-12*TH;
+    const P=(x,y,z=0)=>[ox+(x-y)*TW/2, oy+(x+y)*TH/2-z*TH/10];
+    const poly=(pts,fill)=>{ c.beginPath(); c.moveTo(...pts[0]); for(let i=1;i<pts.length;i++) c.lineTo(...pts[i]); c.closePath(); c.fillStyle=fill; c.fill(); };
+    const L=(a,b,k)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')})`;
+    const sh=(a,f)=>a.map(v=>Math.round(v*f));
+    let built=0;
+    for(const T of EL.T){ const {x,y,k,e}=T;
+      if(k==='w'){ poly([P(x,y),P(x+1,y),P(x+1,y+1),P(x,y+1)],L([44,96,132],[8,14,24],night)); const g=Math.sin(t*1.3+x*1.7+y*.9); if(g>.9){ c.fillStyle=`rgba(220,236,250,${.35*(1-night*.6)})`; const [a,b]=P(x+.5,y+.5); c.fillRect(a-TH*.5,b,TH,1); } continue; }
+      // terrace block: the rock face shows where the ground steps down towards the sea
+      const lowE=x+1<EL.N?EL.elev(x+1,y):0, lowS=y+1<EL.N?EL.elev(x,y+1):e;
+      if(e>lowE) poly([P(x+1,y,lowE),P(x+1,y+1,lowE),P(x+1,y+1,e),P(x+1,y,e)],L([176,160,128],[34,31,28],night));
+      if(e>lowS) poly([P(x,y+1,lowS),P(x+1,y+1,lowS),P(x+1,y+1,e),P(x,y+1,e)],L([146,132,104],[26,24,22],night));
+      const top=[P(x,y,e),P(x+1,y,e),P(x+1,y+1,e),P(x,y+1,e)];
+      if(k==='r'){ poly(top,L(T.stair?[200,192,174]:[186,180,166],[40,40,42],night));
+        if(T.stair){ c.strokeStyle=L([150,142,124],[30,30,32],night); c.lineWidth=1; c.beginPath(); for(let s2=.2;s2<1;s2+=.25){ c.moveTo(...P(x+.15,y+s2,e)); c.lineTo(...P(x+.85,y+s2,e)); } c.stroke(); }
+        if(night>0&&(x+y)%3===0){ const [a,b]=P(x+.5,y+.5,e); c.fillStyle=`rgba(255,190,120,${.9*night})`; c.fillRect(a-1,b-1,2,2); }
+        continue; }
+      poly(top,L([168,160,120],[30,30,28],night));
+      if(k==='p'){ const on=sm(T.t,T.t+.08,q); for(const [dx,dy] of [[.35,.35],[.68,.62]]){ const [a,b]=P(x+dx,y+dy,e); c.fillStyle=L([70,104,62],[22,34,26],night); c.beginPath(); c.ellipse(a,b-TH*.55,TH*.16,TH*.5*(.4+.6*on),0,0,7); c.fill(); } continue; }
+      const on=sm(T.t,T.t+.07,q), x0=x+.12,y0=y+.12,x1=x+.88,y1=y+.88, tn=T.tone*16-8;
+      const H=on>0?mix(3,T.h,sm3(on)):3+T.tone*2;
+      const wall=on>0?[[238+tn,230+tn,214+tn],[48,44,40]]:[[112,106,98],[22,21,20]], roof=on>0?[[192,98,64],[56,32,26]]:[[96,90,84],[20,19,18]];
+      poly([P(x1,y0,e),P(x1,y1,e),P(x1,y1,e+H),P(x1,y0,e+H)],L(sh(wall[0],.9),wall[1],night));
+      poly([P(x0,y1,e),P(x1,y1,e),P(x1,y1,e+H),P(x0,y1,e+H)],L(sh(wall[0],.7),sh(wall[1],.8),night));
+      if(on<=0){ poly([P(x0,y0,e+H),P(x1,y0,e+H*.6),P(x1,y1,e+H),P(x0,y1,e+H*.7)],L([92,86,80],[18,17,16],night)); continue; }   // still a ruin
+      if(T.dome){ poly([P(x0,y0,e+H),P(x1,y0,e+H),P(x1,y1,e+H),P(x0,y1,e+H)],L([236,232,222],[46,44,42],night)); const [a,b]=P(x+.5,y+.5,e+H); c.fillStyle=L([226,224,216],[44,44,44],night); c.beginPath(); c.ellipse(a,b,TW*.3,TH*.9,0,Math.PI,0); c.fill(); }
+      else poly([P(x0,y0,e+H),P(x1,y0,e+H),P(x1,y1,e+H),P(x0,y1,e+H)],L(roof[0],roof[1],night));
+      if(on<1){ c.strokeStyle=`rgba(224,74,54,${.9*(1-on)})`; c.lineWidth=1; c.beginPath(); for(const [a,b] of [[x0,y1],[x1,y1],[x1,y0]]){ c.moveTo(...P(a,b,e)); c.lineTo(...P(a,b,e+T.h)); } c.moveTo(...P(x1,y0,e+T.h)); c.lineTo(...P(x1,y1,e+T.h)); c.lineTo(...P(x0,y1,e+T.h)); c.stroke(); }
+      if(night>0&&on>=1){ c.fillStyle=`rgba(255,198,130,${.92*night})`; for(let s2=0;s2<2;s2++){ if(T.lit[s2]<.4) continue; const [a,b]=P(x1,y0+.3+s2*.35,e+H*.5); c.fillRect(a-.8,b-1,1.6,2); const [a2,b2]=P(x0+.3+s2*.35,y1,e+H*.5); c.fillRect(a2-.8,b2-1,1.6,2); } }
+      if(on>=1) built++;
+    }
+    for(let k=0;k<6;k++){ const yy=3+k*3.3+Math.sin(t*.2+k)*.5, xx=20.5+Math.sin(t*.15+k*2)*1.4; const [a,b]=P(xx,yy); c.fillStyle=night>.5?'rgba(255,214,160,.9)':'rgba(244,244,240,.95)'; c.fillRect(a-3.5,b-1,7,2.4); }
+    const a=sm(.05,.14,q)*(1-sm(.95,1,q)); if(a<=0) return;
+    c.globalAlpha=a; c.textAlign='right'; const rx=narrow?w-20:w-72, ry=narrow?112:h*.16;
+    c.fillStyle='#e04a36'; c.font=`800 ${narrow?34:60}px "Bricolage Grotesque", sans-serif`; c.fillText(`${built} / ${EL.total}`,rx,ry);
+    c.fillStyle='#a3a6ac'; c.font=`500 ${narrow?12:14}px "Bricolage Grotesque", sans-serif`; c.fillText('homes rebuilt since the earthquake',rx,ry+(narrow?18:24));
+    c.globalAlpha=1; c.textAlign='left';
+  }
+
   function drawPFD(roll,pitch,alt,spd,hdg,vs){
     const c=pc; c.clearRect(0,0,w,h); c.fillStyle='#060709'; c.fillRect(0,0,w,h);
     const S=Math.min(w,h), tw=S*.12, wide=w>900, cx=wide?w*.665:w/2, cy=wide?h*.48:h*.4;
@@ -1051,27 +1311,40 @@ function whileVisible(el,draw){ let on=false,raf=0; const loop=t=>{ draw(t); if(
     c.globalAlpha=1; c.textAlign='left'; c.direction='ltr';
   }
 
+  window.__scene={ corniche:(dt,t,q)=>drawDrive(dt,t,q), elmina:(dt,t,q)=>drawElmina(q,t) };
   let p=0,on=false,raf=0,last=0,drift=0,alt0=0;
   function loop(t){ const dt=Math.min(.05,(t-last)/1000||0); last=t; drift+=dt;
     p=prog(sec);
     const off=p*14+drift*.09, night=sm(.05,.27,p), look=sm(.29,.38,p);
-    const roadVis=1-sm(.36,.40,p), pfdVis=sm(.37,.42,p)*(1-sm(.64,.69,p)), qVis=sm(.66,.71,p);
-    if(roadVis>0) drawDrive(dt,drift,clamp(p/.38));
-    road.style.opacity=roadVis; pfd.style.opacity=pfdVis; qc.style.opacity=qVis;
-    if(pfdVis>0){ const q=clamp((p-.38)/.28), tb=Math.sin(drift*1.3)*.6+Math.sin(drift*2.9)*.3;
+    const stlVis=1-sm(.34,.37,p), pfdVis=sm(.35,.38,p)*(1-sm(.66,.69,p)), qVis=sm(.67,.70,p);
+    if(stlVis>0) drawStealth(clamp((p-.02)/.32),drift);
+    stl.style.opacity=stlVis; pfd.style.opacity=pfdVis; qc.style.opacity=qVis;
+    if(pfdVis>0){ const q=clamp((p-.37)/.29), tb=Math.sin(drift*1.3)*.6+Math.sin(drift*2.9)*.3;
       const pitch=mix(0,9,sm(0,.25,q))-mix(0,7,sm(.6,.85,q))+tb*.4, roll=Math.sin(sm(.25,.95,q)*Math.PI*2)*24+tb;
       const alt=1200+sm(0,1,q)*10800, spd=128+sm(0,.7,q)*132, hdg=272+sm(.2,1,q)*95, vs=pitch*190;
-      pfd.style.transform=`scale(${mix(1.12,1,sm(.37,.42,p))})`; drawPFD(roll,pitch,alt,spd,hdg,vs); }
-    if(qVis>0) drawQuran(clamp((p-.68)/.3),drift);
+      pfd.style.transform=`scale(${mix(1.12,1,sm(.35,.38,p))})`; drawPFD(roll,pitch,alt,spd,hdg,vs); }
+    if(qVis>0) drawQuran(clamp((p-.69)/.31),drift);
     intro.style.opacity=1-sm(.02,.07,p); intro.style.transform=`scale(${mix(1,.94,sm(0,.07,p))})`;
-    const show=(el,a,b,c2,d2)=>{ const v=sm(a,b,p)*(1-sm(c2,d2,p)); el.style.opacity=v; el.style.transform=`translateY(${(1-v)*24}px)`; };
-    show(A,.08,.11,.30,.34); show(B,.45,.48,.62,.65); show(C,.76,.79,1.1,1.2);
+    const show=(el,a,b,c2,d2)=>{ const v=sm(a,b,p)*(1-sm(c2,d2,p)); el.style.opacity=v; el.style.transform=`translateY(${(1-v)*24}px)`; el.classList.toggle('live',v>.6); };
+    show(D,.07,.09,.30,.34); show(B,.42,.45,.62,.66); show(C,.74,.77,1.1,1.2);
     bar.style.height=(p*100)+'%';
     if(on) raf=requestAnimationFrame(loop); }
   new IntersectionObserver(([e])=>{ on=e.isIntersecting; if(on){ last=performance.now(); raf=requestAnimationFrame(loop); } else cancelAnimationFrame(raf); },{rootMargin:'100px'}).observe(sec);
   if(reduce){ sec.style.height='auto'; }
   loop(performance.now());
 })();
+
+/* What we build: the games stage plays real footage, one game after another */
+var GAME_REEL=[['media/el-city.mp4','Elmina'],['media/co-sunset.mp4','Corniche'],['media/ms-empire.mp4','Middle Sea']];
+var gameReelI=-1; function playReel(){ const v=$('#bGame'); if(!v) return; if(gameReelI<0){ gameReelI=0; v.preload='auto'; v.src=GAME_REEL[0][0]; v.load(); v.onended=()=>{ gameReelI=(gameReelI+1)%GAME_REEL.length; v.src=GAME_REEL[gameReelI][0]; v.load(); $('#bGameCap').textContent=GAME_REEL[gameReelI][1]; v.play().catch(()=>{}); }; }
+  if(v.paused) v.play().catch(()=>{}); }
+
+/* Corniche and Elmina: their own scenes, played by scrolling through each opening */
+document.querySelectorAll('[data-scene]').forEach(box=>{ const id=box.dataset.scene; let on=false, raf=0, last=0, t=0;
+  function loop(now){ const dt=Math.min(.05,(now-last)/1000||0); last=now; t+=dt; const r=box.getBoundingClientRect(), q=clamp(-r.top/(r.height-innerHeight));
+    if(window.__scene) window.__scene[id](dt,t,q); if(on) raf=requestAnimationFrame(loop); }
+  new IntersectionObserver(([e])=>{ on=e.isIntersecting; if(on){ last=performance.now(); raf=requestAnimationFrame(loop); } else cancelAnimationFrame(raf); },{rootMargin:'80px'}).observe(box);
+});
 
 /* Made by Sufi: the seal is pressed as the section arrives */
 (()=>{ const st=$('#astamp'), seal=st.querySelector('.aseal'), sh=st.querySelector('.ashadow'); let hit=false, on=false, raf=0;
@@ -1100,6 +1373,49 @@ function tick(){const vh=innerHeight;for(const el of H){let v;const box=el.close
 if(box){v=parseFloat(getComputedStyle(box).opacity)||0}else{const r=el.getBoundingClientRect();v=(vh*.98-r.top)/(vh*.55)}
 v=ease(v);const o=+el.dataset.v||-1;if(Math.abs(o-v)>.004){el.style.setProperty('--v',v.toFixed(3));el.dataset.v=v}}
 requestAnimationFrame(tick)}requestAnimationFrame(tick)})();
+/* Middle Sea: the real map, empires spreading as you scroll */
+(()=>{ const box=$('#msx'), cv=$('#msMap'); if(!box||!cv) return; const c=cv.getContext('2d');
+  const held=$('#msHeld'), day=$('#msDay'), bars=$$('#msShare i'), toasts=$$('#msToasts p');
+  const COL=['#e04a36','#5d7a99','#4f8a7e','#7f8c52','#8a6a8f'], mix=(a,b,k)=>a+(b-a)*k;
+  let D=null, paths=null, land=null, own=null, evi=0, lastQ=-1, w=0,h=0,dpr=1, on=false, raf=0, changed=null;
+  const size=()=>{ dpr=Math.min(1.6,devicePixelRatio||1); w=cv.clientWidth; h=cv.clientHeight; cv.width=w*dpr; cv.height=h*dpr; lastQ=-1; };
+  addEventListener('resize',size);
+  const ring=(p,r)=>{ p.moveTo(r[0],r[1]); for(let i=2;i<r.length;i+=2) p.lineTo(r[i],r[i+1]); p.closePath(); };
+  function load(){ if(D) return; D={}; fetch('data/ms-map.json').then(r=>r.json()).then(j=>{ D=j;
+    paths=j.p.map(rs=>{ const p=new Path2D(); rs.forEach(r=>ring(p,r)); return p; });
+    land=new Path2D(); j.x.forEach(poly=>poly.forEach(r=>ring(land,r)));
+    own=new Int8Array(j.p.length).fill(-1); changed=new Float32Array(j.p.length).fill(-9); size(); }); }
+  function draw(q,t){
+    const E=D.e, tq=q*1000;
+    if(tq<lastQ*1000){ own.fill(-1); changed.fill(-9); evi=0; }
+    while(evi<E.length&&E[evi+2]<=tq){ own[E[evi]]=E[evi+1]; changed[E[evi]]=E[evi+2]/1000; evi+=3; }
+    lastQ=q;
+    const narrow=w<700, MW=4045, MH=2518;
+    const s0=narrow?h/MH*.62:Math.min(w/MW,h/MH)*1.04, s=s0*mix(1,narrow?1.2:1.32,sm3(q));
+    const cx=mix(narrow?1250:1960,narrow?1650:2060,sm3(q)), cy=narrow?mix(1080,1040,sm3(q)):mix(1460,1360,sm3(q));
+    c.setTransform(dpr,0,0,dpr,0,0); c.fillStyle='#06080d'; c.fillRect(0,0,w,h);
+    c.setTransform(dpr*s,0,0,dpr*s,dpr*(w*(narrow?.5:.6)-cx*s),dpr*(h*(narrow?.4:.5)-cy*s));
+    c.fillStyle='#121419'; c.fill(land);
+    const n=paths.length;
+    for(let i=0;i<n;i++){ const o=own[i]; c.fillStyle=o<0?'#1a1d23':COL[o]; c.globalAlpha=o<0?1:.78; c.fill(paths[i]); }
+    c.globalAlpha=1;
+    for(let i=0;i<n;i++){ const age=q-changed[i]; if(age>=0&&age<.025){ c.fillStyle=`rgba(255,255,255,${.5*(1-age/.025)})`; c.fill(paths[i]); } }
+    c.strokeStyle='rgba(6,8,13,.75)'; c.lineWidth=1/s; for(let i=0;i<n;i++) c.stroke(paths[i]);
+    // capitals
+    for(let k=0;k<5;k++){ const pi=D.e[k*3], [x,y]=D.l[pi]; c.fillStyle='#f4f4f2'; c.beginPath(); c.arc(x,y,5/s,0,7); c.fill(); c.strokeStyle=COL[D.e[k*3+1]]; c.lineWidth=2.5/s; c.beginPath(); c.arc(x,y,9/s,0,7); c.stroke(); }
+    c.setTransform(1,0,0,1,0,0);
+    const cnt=[0,0,0,0,0]; for(let i=0;i<n;i++) if(own[i]>=0) cnt[own[i]]++;
+    held.textContent=cnt[0]; day.textContent=Math.round(q*240);
+    bars.forEach((b,k)=>b.style.flexGrow=cnt[k]);
+    toasts.forEach(p=>{ const a=+p.dataset.at; p.classList.toggle('on',q>a&&q<a+.16); });
+  }
+  function loop(t){ const r=box.getBoundingClientRect(), q=clamp(-r.top/(r.height-innerHeight));
+    if(paths&&w) draw(q,t/1000);
+    if(on) raf=requestAnimationFrame(loop); }
+  new IntersectionObserver(([e])=>{ if(e.isIntersecting) load(); },{rootMargin:'1600px'}).observe(box);
+  new IntersectionObserver(([e])=>{ on=e.isIntersecting; if(on){ raf=requestAnimationFrame(loop); } else cancelAnimationFrame(raf); },{rootMargin:'60px'}).observe(box);
+})();
+
 </script>
 </body>
 </html>
