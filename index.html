@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sufyworks — games, websites and AI, written from scratch</title>
-<meta name="description" content="Sufyworks is an independent studio building games, websites and apps with AI built in, from the first line of code up. Home of Middle Sea.">
+<title>Sufyworks — a studio of one</title>
+<meta name="description" content="Sufyworks is a one-person studio. Sufi designs games, websites and AI apps and builds them with AI. Home of Middle Sea, Elmina and Corniche.">
 <meta name="theme-color" content="#08090b">
 <meta property="og:title" content="Sufyworks">
-<meta property="og:description" content="Games, websites and AI, written from scratch.">
+<meta property="og:description" content="A studio of one. Three games in December.">
 <meta property="og:image" content="img/share.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -472,6 +472,39 @@ body{font-optical-sizing:auto}
 #bGame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#06080d}
 @media (max-width:700px){ .rcap h3{font-size:40px} .rcap p{font-size:15px} .reel{height:calc(var(--n) * 100vh)} }
 #middle-sea .reel-vids video{transform:scale(1.13)}
+/* ---- what we build: big type, footage bleeding off the right edge ---- */
+.bh{font-size:15px!important;font-weight:600;color:var(--ash);letter-spacing:0!important;font-variation-settings:normal!important;margin-bottom:18px}
+.bi{padding:6px 0 6px 0!important}
+.bi::before,.bp{display:none!important}
+.bi h3{font-size:clamp(56px,7.4vw,124px)!important;line-height:.92;color:transparent!important;-webkit-text-stroke:1.2px rgba(244,244,242,.32);font-variation-settings:"wght" 700,"wdth" 92!important;letter-spacing:-.045em!important;transition:color .5s,-webkit-text-stroke-color .5s,font-variation-settings .8s}
+.bi.on h3{color:var(--bone)!important;-webkit-text-stroke-color:transparent;font-variation-settings:"wght" 800,"wdth" 100!important}
+.bi.on p{max-width:30em}
+.bstage{margin-right:calc(-1 * var(--pad))!important;border-radius:20px 0 0 20px!important}
+#bWebV{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;background:#06080d}
+/* ---- how it gets made + build log ---- */
+.log{padding:clamp(100px,16vh,180px) 0 clamp(80px,12vh,140px)}
+.log h2{font:800 clamp(48px,7vw,110px)/.95 var(--sans);letter-spacing:-.05em;margin-bottom:clamp(40px,7vh,72px)}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);border-top:1px solid rgba(244,244,242,.12);padding-top:32px}
+.who h3{font:800 clamp(30px,3.4vw,48px)/1 var(--sans);letter-spacing:-.04em;margin-bottom:18px}
+.who:last-child h3{color:var(--red)}
+.who ul{list-style:none;padding:0;margin:0}
+.who li{font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:#d2d5da;padding:10px 0;border-bottom:1px solid rgba(244,244,242,.08)}
+.who-note{margin-top:16px;font-size:14px;color:var(--ash)}
+.logh{font:700 15px var(--sans);color:var(--ash);margin:clamp(70px,11vh,120px) 0 8px}
+.loglist{list-style:none;padding:0;margin:0}
+.loglist li{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:30px 0;border-top:1px solid rgba(244,244,242,.1)}
+.loglist time{font:500 14px var(--mono);color:var(--ash);padding-top:10px}
+.loglist h4{font:800 clamp(30px,3.2vw,46px)/1 var(--sans);letter-spacing:-.04em}
+.loglist .dur{font:600 15px var(--sans);color:var(--red);margin:8px 0 12px}
+.loglist p:not(.dur){font-size:17px;line-height:1.6;color:#c4c7cc;max-width:40em}
+.loglist .go{display:inline-block;margin-top:14px;font:600 14px var(--sans);color:var(--bone);border-bottom:1px solid rgba(244,244,242,.35);padding-bottom:2px}
+.loglist .go:hover{color:var(--red);border-color:var(--red)}
+@media (max-width:760px){ .how{grid-template-columns:1fr} .loglist li{grid-template-columns:1fr;gap:6px} .bi h3{font-size:46px!important} .bstage{margin-right:0!important;border-radius:16px!important} }
+.loglist li{padding:26px 0}
+.loglist .dur{font:500 clamp(18px,1.6vw,22px)/1.4 var(--sans)!important;color:#c4c7cc!important;margin:10px 0 4px!important}
+.who h3{font-size:clamp(26px,2.8vw,40px)!important}
+.who:last-child h3{color:var(--bone)!important}
+.who li{font-size:clamp(19px,1.7vw,24px)!important;color:var(--bone)!important;border-bottom:0!important;padding:6px 0!important}
 </style>
 </head>
 <body>
@@ -487,8 +520,8 @@ body{font-optical-sizing:auto}
     <div class="glow"></div>
     <div class="seal press" id="seal"><span class="ring"></span><div class="tilt" id="tilt"><img src="img/seal.webp" alt="The Sufyworks wax seal" width="1000" height="1000"><span class="sheen" id="sheen"></span></div></div>
     <div class="hero-copy fade-in" id="heroCopy">
-      <h1>Games, websites and AI, made from nothing.</h1>
-      <p>Every line written by Sufyworks</p>
+      <h1>A studio of one.</h1>
+      <p>Three games in December. One person behind every one.</p>
     </div>
     <span class="cue" aria-hidden="true"></span>
   </div>
@@ -496,7 +529,7 @@ body{font-optical-sizing:auto}
 
 <section class="statement" id="statement" aria-label="About the work">
   <div class="stick"><div class="wrap">
-    <p id="words">This page has no template and no framework underneath. The race car you are about to see runs on maths we wrote. The rivals in Middle Sea plan their own wars. Whatever you bring us, you get software we understand down to the last line.</p>
+    <p id="words">One person. Every decision. Built at a pace that used to take a team. Three games shipped in December, and every one of them is waiting below.</p>
   </div></div>
 </section>
 
@@ -506,28 +539,21 @@ body{font-optical-sizing:auto}
       <div class="blist">
         <h2 class="bh">What we build</h2>
         <ol>
-          <li class="bi on" data-i="0"><span class="bn">i</span><div><h3>Games</h3><p>Arcade, strategy and simulation for the browser and the phone, built from the physics and the rules up.</p><small class="bx">From the studio: Middle Sea, Corniche, Elmina, and Silent Guest on the way</small></div><i class="bp"><b></b></i></li>
-          <li class="bi" data-i="1"><span class="bn">ii</span><div><h3>Websites</h3><p>Hand-built sites and web apps for studios, shops and organisations. They load at once, read clearly on any screen and stay easy to update.</p><small class="bx">From the studio: this page, a website for a Quran centre</small></div><i class="bp"><b></b></i></li>
-          <li class="bi" data-i="2"><span class="bn">iii</span><div><h3>AI, built in</h3><p>Assistants that understand what people ask and act on it, wired into the product itself instead of floating beside it.</p><small class="bx">From the studio: Nexium, a voice assistant</small></div><i class="bp"><b></b></i></li>
+          <li class="bi on" data-i="0"><span class="bn">i</span><div><h3>Games</h3><p>Strategy, driving and city building. Right in the browser, nothing to install.</p><small class="bx">From the studio: Middle Sea, Corniche, Elmina, and Silent Guest on the way</small></div><i class="bp"><b></b></i></li>
+          <li class="bi" data-i="1"><span class="bn">ii</span><div><h3>Websites</h3><p>Sites that open instantly and feel alive on every screen.</p><small class="bx">From the studio: this page, a website for a Quran centre</small></div><i class="bp"><b></b></i></li>
+          <li class="bi" data-i="2"><span class="bn">iii</span><div><h3>AI</h3><p>Assistants that understand what people ask, built into the product itself.</p><small class="bx">From the studio: Nexium, a voice assistant</small></div><i class="bp"><b></b></i></li>
         </ol>
       </div>
       <div class="bstage" id="bstage">
         <div class="scene on" data-s="0"><video id="bGame" muted playsinline preload="none" aria-label="Footage from Elmina, Corniche and Middle Sea"></video><span class="scap" id="bGameCap">Elmina</span></div>
-        <div class="scene" data-s="1"><div class="browser" id="bWeb">
-          <div class="bbar"><i></i><i></i><i></i><span class="url">yourstudio.com</span></div>
-          <div class="bpage">
-            <div class="w-nav wb" data-at=".04"><b></b><span></span><span></span><span></span></div>
-            <div class="w-hero wb" data-at=".14"><div><i class="l1"></i><i class="l2"></i><i class="l3"></i><em></em></div><figure></figure></div>
-            <div class="w-cols"><div class="wb" data-at=".34"><figure></figure><i></i><i></i></div><div class="wb" data-at=".42"><figure></figure><i></i><i></i></div><div class="wb" data-at=".50"><figure></figure><i></i><i></i></div></div>
-          </div>
-        </div><span class="scap" id="wCap">Desktop</span></div>
+        <div class="scene" data-s="1"><video id="bWebV" muted loop playsinline preload="none" data-src="media/site-scroll.mp4" aria-label="A scroll through this website"></video><span class="scap">This page, recorded</span></div>
         <div class="scene" data-s="2"><div class="chat" id="bAI">
           <div class="chead"><span class="cdot"></span>Booking assistant</div>
           <div class="cmsg you"><span id="aiQ"></span></div>
           <div class="cmsg bot" id="aiThink"><i></i><i></i><i></i></div>
           <div class="cmsg bot" id="aiA"><span id="aiAt"></span></div>
           <div class="chips" id="aiChips"><button tabindex="-1">Hold 4:30</button><button tabindex="-1">Other days</button></div>
-        </div><span class="scap">Live in the page, not a separate app</span></div>
+        </div><span class="scap">Demo: an assistant that books appointments</span></div>
       </div>
     </div>
   </div>
@@ -642,62 +668,27 @@ body{font-optical-sizing:auto}
   </div></div>
 </section>
 
-<section class="craft" id="craft">
-  <div class="stick">
-    <div class="intro rv">
-            <h2 class="mask"><span>The code is the craft.</span></h2>
-      <p>Three short pieces from Middle Sea, exactly as they ship. Each one solves a problem a player would never notice unless it went wrong.</p>
+<section class="log" id="log">
+  <div class="wrap">
+    <h2 class="mask"><span>Made differently.</span></h2>
+    <div class="how">
+      <div class="who rv"><h3>Designed by Sufi.</h3><ul>
+        <li>What to make.</li>
+        <li>How it should feel.</li>
+        <li>What stays, and what goes.</li></ul></div>
+      <div class="who rv"><h3>Built with AI.</h3><ul>
+        <li>A first version in hours.</li>
+        <li>As many rebuilds as it takes.</li>
+        <li>Shipped while the idea is still fresh.</li></ul>
+        <p class="who-note">Built with Claude, by Anthropic.</p></div>
     </div>
-    <div class="rail" id="rail">
-      <article class="panel">
-        <span class="tag">Diplomacy</span>
-        <h3>A peace that has to be earned</h3>
-        <p>A nation weighs the war score, who has bled more and who is stronger before it signs. Winners refuse; losers pay in land.</p>
-<pre class="code" data-code>function dealEdge(n){  // how the war looks from their side of the table
-  const ws = warscore(S.me, n);
-  const tire = (weary(n, S.me) - weary(S.me, n)) * 50;
-  const ratio = strength(S.me) / Math.max(1, strength(n));
-  const st = Math.max(-15, Math.min(15, (ratio - 1) * 15));
-  return ws + tire + st;
-}
-function dealOk(n, count, cost){
-  const e = dealEdge(n);
-  return count === 0 ? e >= -5 : cost <= e + 5;
-}</pre>
-      </article>
-      <article class="panel">
-        <span class="tag">Cartography</span>
-        <h3>Names that never collide</h3>
-        <p>Every frame, nation names are placed largest first. A name shrinks to fit its land, and if it would touch another, it waits for more room.</p>
-<pre class="code" data-code>labels.sort((a, b) => b.fs - a.fs);
-const placed = [];
-for (const l of labels){
-  let fs = l.fs, w;
-  do { w = measure(l.name, fs); fs *= .85; }  // shrink to fit the land
-  while (w > l.span && fs > 15);
-  const r = box(l.x, l.y, w, fs);
-  if (placed.some(q => overlaps(r, q))) continue;  // no room yet
-  placed.push(r);
-  draw(l.name, l.x, l.y, fs);
-}</pre>
-      </article>
-      <article class="panel">
-        <span class="tag">Interface</span>
-        <h3>Finding the front</h3>
-        <p>Tap a war and the map flies to the place where the two sides actually touch, not to a capital a thousand miles away.</p>
-<pre class="code" data-code>function showFront(a, b){
-  let best = -1;
-  for (let i = 0; i < P.length; i++){
-    if (S.c[i] === b && NB[i].some(j => S.c[j] === a)){
-      best = i;
-      if (S.o[i] === a) break;  // their gains first: land you lost
-    }
-  }
-  if (best < 0) best = nat(b).cap;  // no border yet: their capital
-  centre(best);
-}</pre>
-      </article>
-    </div>
+    <h3 class="logh rv">Build log</h3>
+    <ol class="loglist">
+      <li class="rv"><time>30 Dec 2026</time><div><h4>Elmina</h4><p class="dur">Idea and launch on the same day.</p><a class="go" href="https://elmina.pages.dev">Play Elmina</a></div></li>
+      <li class="rv"><time>30 Dec 2026</time><div><h4>Corniche</h4><p class="dur">Five versions. One that stayed.</p><a class="go" href="https://cornich.pages.dev">Play Corniche</a></div></li>
+      <li class="rv"><time>29 Dec 2026</time><div><h4>Middle Sea</h4><p class="dur">838 real provinces. Start on any of them.</p><a class="go" href="https://middlesea.pages.dev">Play Middle Sea</a></div></li>
+      <li class="rv"><time>Now</time><div><h4>This website</h4><p class="dur">Still being refined.</p></div></li>
+    </ol>
   </div>
 </section>
 
@@ -738,7 +729,7 @@ for (const l of labels){
       </div>
       <div class="rv">
         <h2 class="mask"><span>Made by Sufi.</span></h2>
-        <p>Sufyworks is an independent studio, founded by Sufi in 2026. We build games, websites and AI-powered apps in JavaScript, Python and C++, and we care most about the parts nobody sees: the rules, the timing, the maths underneath.</p>
+        <p>Sufyworks is a one-person studio, started by Sufi in 2026. Every game and site is designed by him and built with AI.</p>
         <p>Have a site or an app in mind? New projects land here first.</p>
         <div class="contact" id="contactLinks"></div>
       </div>
@@ -749,7 +740,7 @@ for (const l of labels){
 <footer>
   <div class="wrap">
     <span><img src="img/seal-96.png" alt="">© 2026 Sufyworks</span>
-    <span>Written by hand, served by Cloudflare.</span>
+    <span>Designed by Sufi. Built with AI.</span>
   </div>
 </footer>
 
@@ -791,16 +782,6 @@ const prog=el=>{ const r=el.getBoundingClientRect(), span=r.height-innerHeight; 
   $$('[data-link]').forEach(a=>{ const u=LINKS[a.dataset.link]; if(u){ a.href=u; a.target='_blank'; a.rel='noopener'; } else { a.removeAttribute('href'); } });
 })();
 
-/* syntax colouring for the code panels */
-$$('pre[data-code]').forEach(pre=>{
-  const src=pre.textContent, out=[]; const re=/(\/\/[^\n]*)|("[^"]*"|'[^']*')|\b(function|const|let|return|for|if|of|continue|break|do|while|Math)\b|\b(\d+(?:\.\d+)?|\.\d+)\b|([A-Za-z_]\w*)(?=\s*\()/g;
-  let last=0,m; const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  while((m=re.exec(src))){ out.push(esc(src.slice(last,m.index)));
-    const cls=m[1]?'c':m[2]?'s':m[3]?'k':m[4]?'n':'f'; out.push(`<span class="${cls}">${esc(m[0])}</span>`); last=re.lastIndex; }
-  out.push(esc(src.slice(last)));
-  pre.innerHTML=out.join('').split('\n').map((l,i)=>`<span class="ln" style="--i:${i}">${l||' '}</span>`).join('\n');
-});
-
 /* statement: split into words */
 const words=$('#words'); { const hot=new Set();
   words.innerHTML=words.textContent.trim().split(/\s+/).map(w=>`<span class="w${hot.has(w)?' hot':''}">${w}</span>`).join(' '); }
@@ -813,11 +794,10 @@ function countUp(){ $$('[data-count]').forEach(b=>{ const to=+b.dataset.count, s
   const step=t=>{ const k=d?clamp((t-t0)/d):1, e=1-Math.pow(1-k,3); b.textContent=Math.round(to*e).toLocaleString('en')+suf; if(k<1) requestAnimationFrame(step); }; requestAnimationFrame(step); }); }
 
 /* craft rail height */
-function sizeCraft(){ const rail=$('#rail'), craft=$('#craft');
-  const extra=rail.scrollWidth-innerWidth; craft.style.setProperty('--h', (innerHeight + Math.max(0,extra)*1.15 + innerHeight*.35)+'px'); }
+function sizeCraft(){}
 
 /* scroll scenes */
-const seal=$('#seal'), heroCopy=$('#heroCopy'), nav=$('#nav'), panels=$$('.panel'), reels=$$('.reel');
+const seal=$('#seal'), heroCopy=$('#heroCopy'), nav=$('#nav'), reels=$$('.reel');
 let ticking=false, lastStep=0;
 function frame(){
   ticking=false;
@@ -839,8 +819,6 @@ function frame(){
     reel._p=1;
     if(cur!==reel._b){ reel._b=cur; caps.forEach((c,i)=>c.classList.toggle('on',i===cur)); }
     segs.forEach((b,i)=>b.style.width=(i<cur?100:i===cur?lp*100:0)+'%'); }
-  if(!reduce){ const cp=prog($('#craft')), rail=$('#rail'), extra=rail.scrollWidth-innerWidth; rail.style.transform=`translateX(${-clamp((cp-.08)/.84)*Math.max(0,extra)}px)`;
-    const cx=innerWidth/2; panels.forEach(pn=>{ const r=pn.getBoundingClientRect(), d=Math.abs(r.left+r.width/2-cx)/innerWidth, live=d<.28 && r.top<innerHeight && r.bottom>0; pn.classList.toggle('live',live); pn.style.opacity=(.35+.65*clamp(1-(d-.18)/.4)).toFixed(3); pn.style.transform=`scale(${(.94+.06*clamp(1-(d-.1)/.4)).toFixed(4)})`; }); }
   // the Middle Sea screen straightens as it arrives
 }
 addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(frame); } },{passive:true});
@@ -970,7 +948,7 @@ function whileVisible(el,draw){ let on=false,raf=0; const loop=t=>{ draw(t); if(
   function loop(t){ const p=prog(sec), k=Math.min(2.999,p*3*1.02), idx=Math.floor(k), q=clamp(k-idx);
     items.forEach((it,i)=>it.classList.toggle('on',i===idx)); scenes.forEach((sc,i)=>sc.classList.toggle('on',i===idx));
     bars.forEach((b,i)=>b.style.height=(i<idx?100:i===idx?q*100:0)+'%');
-    if(idx===0) playReel(); if(idx===1) drawWeb(reduce?1:q); if(idx===2) drawAI(reduce?1:q);
+    if(idx===0) playReel(); { const wv=$('#bWebV'); if(wv){ if(idx===1){ if(!wv.src){ wv.src=wv.dataset.src; } if(wv.paused) wv.play().catch(()=>{}); } else if(!wv.paused) wv.pause(); } } if(idx===2) drawAI(reduce?1:q);
     if(on) raf=requestAnimationFrame(loop); }
   new IntersectionObserver(([e])=>{ on=e.isIntersecting; if(on) raf=requestAnimationFrame(loop); else cancelAnimationFrame(raf); },{rootMargin:'200px'}).observe(sec);
   loop(performance.now());
@@ -1367,7 +1345,7 @@ document.querySelectorAll('[data-scene]').forEach(box=>{ const id=box.dataset.sc
 
 /* headings widen and gain weight as they arrive */
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const H=[...document.querySelectorAll('.head h2,.bh,.craft .intro h2,.nx-intro h2,.nx-copy h3,.about h2')];
+const H=[...document.querySelectorAll('.head h2,.bh,.log h2,.nx-intro h2,.nx-copy h3,.about h2')];
 const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
 function tick(){const vh=innerHeight;for(const el of H){let v;const box=el.closest('.nx-copy,.nx-intro');
 if(box){v=parseFloat(getComputedStyle(box).opacity)||0}else{const r=el.getBoundingClientRect();v=(vh*.98-r.top)/(vh*.55)}
